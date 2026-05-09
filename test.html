@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Test Products</title>
+</head>
+
+<body>
+    <h1>Testing Products Load</h1>
+    <div id="output"></div>
+
+    <script src="products.js"></script>
+    <script>
+        if (typeof products !== 'undefined') {
+            document.getElementById('output').innerHTML = `
+                <p style="color: green;">✓ Products loaded successfully!</p>
+                <p>Number of products: ${products.length}</p>
+                <p>First product: ${products[0].name}</p>
+            `;
+            console.log('Products:', products);
+        } else {
+            document.getElementById('output').innerHTML = '<p style="color: red;">✗ Products not loaded! Check the console for errors.</p>';
+        }
+    </script>
+</body>
+
+</html>
